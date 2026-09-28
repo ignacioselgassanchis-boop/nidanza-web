@@ -2751,6 +2751,7 @@ async function bajaYSustituye(){
   CONFIG=aplica(BASE);
   sincronizaAjustes(); render();
   guardarYa();
+  cierraOnbSiSobra();   // llegó tarde, con la bienvenida ya abierta
   return true;
 }
 
@@ -3468,6 +3469,12 @@ function cierraOnb(){
   if(ONB.paso){ $(ONB.paso).hidden=true; $(ONB.paso).classList.remove('visible'); }
   ONB={modo:null,paso:null};
   $('onb').hidden=true;
+}
+/* La bienvenida se abrió sobre un móvil vacío y luego bajó del servidor el reparto de la
+   cuenta, que ya la había hecho: manda el de la cuenta y la bienvenida sobra. Si ya está
+   en el paso final (el tutorial), se deja terminar. */
+function cierraOnbSiSobra(){
+  if(ONB.modo==='inicial'&&S.perfil.onboardingHecho&&ONB.paso!=='obPaso3') cierraOnb();
 }
 function sugiereFruta(){
   // sin apodo escrito, el hueco sugiere la fruta de la semana de gestación. Solo sugiere.
@@ -4802,6 +4809,17 @@ async function montaApp(){
   if(MONTADA) return;
   MONTADA = true;
   CONFIG=await cargar();
+  /* Sin reparto en este dispositivo (web por primera vez, móvil nuevo) la cuenta puede tener
+     ya uno en el servidor, hecho desde la app. Hay que bajarlo ANTES de decidir si sale la
+     bienvenida: si no, la bienvenida se abre sobre un calendario vacío y, al rellenarla, lo
+     nuevo se sube encima del reparto bueno. Con tope de espera para no colgarse sin red; si
+     llega tarde, bajaYSustituye cierra la bienvenida. */
+  let sinc=null;
+  if(!CONFIG||!S.perfil.onboardingHecho){
+    $('auth').hidden=true; $('cargando').hidden=false;
+    sinc=sincArranque().catch(()=>{});
+    await Promise.race([sinc, new Promise(r=>setTimeout(r,8000))]);
+  }
   sincronizaAjustes();
   pintaCuenta();
   $('cargando').hidden=true;
@@ -4811,7 +4829,7 @@ async function montaApp(){
   if(!CONFIG) hintIdle();
   // primer arranque, o datos de una versión sin perfil: la bienvenida, una sola vez
   if(!S.perfil.onboardingHecho) abreOnb('inicial');
-  sincArranque().catch(()=>{});   // el hogar, si lo hay, se refresca en segundo plano
+  if(!sinc) sincArranque().catch(()=>{});   // el hogar, si lo hay, se refresca en segundo plano
   catalogoArranca();              // catálogo remoto: primero la copia local, luego la red
 }
 function opcionesCA(sel){
