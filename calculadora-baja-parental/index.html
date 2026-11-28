@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Calculadora de baja por paternidad y maternidad 2026, gratis</title>
-<meta name="description" content="Pon la fecha de parto y mira las 19 semanas de cada progenitor sobre un calendario: todo junto o por relevos, fecha de incorporación y huecos. Sin registro.">
+<meta name="description" content="Pon la fecha de parto y mira las semanas de cada progenitor (20 si nace desde el 26/11/2026, 19 antes) sobre un calendario: relevos, fecha de vuelta y huecos. Sin registro.">
 <meta name="robots" content="index, follow, max-image-preview:large">
 <link rel="canonical" href="https://allonest.es/calculadora-baja-parental/">
 <meta name="theme-color" content="#FFF3E3">
@@ -13,11 +13,11 @@
 <meta property="og:url" content="https://allonest.es/calculadora-baja-parental/">
 <meta property="og:locale" content="es_ES">
 <meta property="og:title" content="Calculadora de baja por paternidad y maternidad 2026, gratis y sin registro">
-<meta property="og:description" content="Pon la fecha de parto y mira las 19 semanas de cada progenitor sobre el calendario: todo junto o por relevos, con la fecha de vuelta al trabajo.">
+<meta property="og:description" content="Pon la fecha de parto y mira las semanas de cada progenitor sobre el calendario (20 desde el 26/11/2026, 19 antes): todo junto o por relevos, con la fecha de vuelta al trabajo.">
 <meta property="og:image" content="https://allonest.es/og-allonest.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Allonest: baja parental 2026, las 19 semanas repartidas en un calendario compartido">
+<meta property="og:image:alt" content="Allonest: baja parental 2026, las 20 o 19 semanas de cada progenitor repartidas en un calendario compartido">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/favicon.ico" sizes="48x48">
 <link rel="icon" href="/icono-96.png" type="image/png" sizes="96x96">
@@ -31,7 +31,7 @@
   "@type": "WebApplication",
   "name": "Calculadora de baja parental de Allonest",
   "url": "https://allonest.es/calculadora-baja-parental/",
-  "description": "Calculadora gratuita de la baja por paternidad y maternidad en España (RDL 9/2025): las 19 semanas de cada progenitor sobre un calendario, todo junto o por relevos, con la fecha de incorporación y los huecos sin cubrir. Sin registro.",
+  "description": "Calculadora gratuita de la baja por paternidad y maternidad en España (RDL 42/2026 y RDL 9/2025): las semanas de cada progenitor según la fecha de nacimiento (20 desde el 26/11/2026, 19 antes) sobre un calendario, todo junto o por relevos, con la fecha de incorporación y los huecos sin cubrir. Sin registro.",
   "applicationCategory": "LifestyleApplication",
   "operatingSystem": "Web",
   "browserRequirements": "Requiere JavaScript",
@@ -53,7 +53,7 @@
     "url": "https://allonest.es/"
   },
   "datePublished": "2026-09-23",
-  "dateModified": "2026-09-23"
+  "dateModified": "2026-11-28"
 }
 </script>
 <script type="application/ld+json">
@@ -190,8 +190,8 @@ footer a{color:var(--azulF)}
   <article>
     <span class="pill"><i></i>Gratis y sin registro</span>
     <h1>Calculadora de baja por paternidad y maternidad 2026</h1>
-    <p class="fecha">Actualizada el 23 de septiembre de 2026 · España, RDL 9/2025</p>
-    <p class="sub">Pon la fecha prevista de parto y mira las <strong>19 semanas de cada progenitor</strong> repartidas sobre un calendario: cuándo vuelve cada uno al trabajo, hasta qué día está cubierto el bebé y dónde quedan huecos. Verlo todo junto o todo separado no cuesta nada ni pide cuenta; para personalizar el tuyo, te registras gratis.</p>
+    <p class="fecha">Actualizada el 28 de noviembre de 2026 · España, RDL 42/2026 y RDL 9/2025</p>
+    <p class="sub">Pon la fecha prevista de parto y mira las <strong>semanas de cada progenitor</strong> repartidas sobre un calendario (20 si nace desde el 26 de noviembre de 2026, 19 si nació antes; la calculadora elige sola): cuándo vuelve cada uno al trabajo, hasta qué día está cubierto el bebé y dónde quedan huecos. Verlo todo junto o todo separado no cuesta nada ni pide cuenta; para personalizar el tuyo, te registras gratis.</p>
 
     <section class="calc" aria-labelledby="tCalc">
       <h2 id="tCalc" style="margin-top:0">Cómo quedaría el vuestro</h2>
@@ -229,6 +229,7 @@ footer a{color:var(--azulF)}
         </div>
       </div>
 
+      <p class="aviso" id="avisoRdl" hidden></p>
       <div class="res" id="res" aria-live="polite">
         <div class="tiles" id="tiles"></div>
         <div class="leyenda" id="leyenda">
@@ -248,7 +249,7 @@ footer a{color:var(--azulF)}
             <tbody id="fechas"></tbody>
           </table>
         </div>
-        <p class="aviso" style="margin-bottom:0">En los ejemplos las 6 obligatorias van seguidas desde el parto y las flexibles se colocan enteras. Las 2 semanas que valen hasta los 8 años no se pintan.</p>
+        <p class="aviso" style="margin-bottom:0">En los ejemplos las 6 obligatorias van seguidas desde el parto y las flexibles se colocan enteras. Las semanas de cuidado que valen hasta los 8 años no se pintan.</p>
       </div>
     </section>
 
@@ -259,13 +260,13 @@ footer a{color:var(--azulF)}
     </div>
 
     <h2 id="como">Cómo se calcula</h2>
-    <p>Desde 2026 cada progenitor tiene <strong>19 semanas</strong> de permiso por nacimiento y cuidado del menor, lo que todo el mundo llama baja parental, baja de paternidad o baja de maternidad. Se dividen en tres bloques:</p>
+    <p>Cada progenitor tiene <strong>20 semanas</strong> de permiso por nacimiento y cuidado del menor si el bebé nace desde el 26 de noviembre de 2026 (Real Decreto-ley 42/2026), y <strong>19</strong> si nació entre el 31 de julio de 2025 y el 25 de noviembre de 2026 (Real Decreto-ley 9/2025): no hay efecto retroactivo, lo que todo el mundo llama baja parental, baja de paternidad o baja de maternidad. Se dividen en tres bloques:</p>
     <ul>
       <li><strong>6 semanas obligatorias</strong>, seguidas, justo después del parto, para los dos a la vez.</li>
       <li><strong>11 semanas flexibles</strong>, por semanas enteras, hasta que el bebé cumple 12 meses. Se pueden coger seguidas o repartidas, a la vez que la pareja o por relevos.</li>
-      <li><strong>2 semanas más</strong> que se pueden guardar hasta que el hijo cumple 8 años.</li>
+      <li><strong>3 semanas de cuidado</strong> que se pueden guardar hasta que el hijo cumple 8 años; la 3.ª no se puede solicitar antes del 1 de marzo de 2027. Con nacimientos anteriores al 26 de noviembre de 2026 son 2, solicitables desde el 1 de enero de 2026.</li>
     </ul>
-    <p>En familias monoparentales el único progenitor acumula 32 semanas: 6 obligatorias, 22 flexibles y 4 guardables. En partos múltiples cada progenitor suma una semana más por cada hijo a partir del segundo. Los tres derechos que se confunden, el permiso de nacimiento, el permiso parental de 8 semanas y la lactancia, están explicados en la <a href="/baja-parental/">guía de la baja parental</a>.</p>
+    <p>En familias monoparentales el único progenitor acumula 34 semanas: 6 obligatorias, 22 flexibles y 6 de cuidado (32 y 4 si nació antes del 26 de noviembre de 2026). Las semanas son intransferibles; las flexibles y las de cuidado pueden ir a tiempo parcial si hay acuerdo con la empresa, con 15 días de preaviso como mínimo, y se cobran al 100 % de la base reguladora, a cargo de la Seguridad Social. En partos múltiples cada progenitor suma una semana más por cada hijo a partir del segundo. Los tres derechos que se confunden, el permiso de nacimiento, el permiso parental de 8 semanas y la lactancia, están explicados en la <a href="/baja-parental/">guía de la baja parental</a>.</p>
 
     <h2 id="vuelta">La fecha de incorporación después de la baja</h2>
     <p>La calculadora te la da directamente: es el primer día laborable después de la última semana de permiso de cada uno. Si encadenáis vacaciones o la <a href="/lactancia-acumulada/">lactancia acumulada</a>, la vuelta se retrasa; en la app se colocan sobre el mismo calendario. Los cuatro repartos más habituales, con sus fechas, están en <a href="/repartir-baja-parental-pareja/">cómo repartir la baja parental en pareja</a>.</p>
@@ -295,6 +296,7 @@ footer a{color:var(--azulF)}
     <p><strong translate="no">Allonest</strong> — el permiso de nacimiento, en calma. <a href="/">Volver a la portada</a> · <a href="/baja-parental/">Guía de la baja parental</a> · <a href="/app/">Abrir la app</a></p>
   </footer>
 </main>
+<script src="../reglas-permiso.js"></script>
 <script>
 (function(){
   var $=function(id){return document.getElementById(id)};
@@ -317,9 +319,10 @@ footer a{color:var(--azulF)}
   function calc(){
     var nac=new Date($('fnac').value+'T00:00:00');if(isNaN(nac))return;
     var bebes=+$('bebes').value, mono=st.fam==='mono';
-    var extra=bebes-1;
-    var obl=6, flex=(mono?22:11)+extra, guard=mono?4:2;
-    var total=obl+flex+guard;
+    var c=ReglasPermiso.cupo(nac,{mono:mono,hijos:bebes});
+    var obl=c.obl, flex=c.flex, guard=c.cuidado;
+    var total=c.total;
+    var av=$('avisoRdl');av.textContent=c.aviso||'';av.hidden=!c.aviso;
     var nA=$('nA').value||'Progenitor 1', nB=$('nB').value||'Progenitor 2';
     $('lA').textContent=nA;$('lB').textContent=nB;
     $('repartoBox').hidden=mono;$('nombres').querySelector('div:nth-child(2)').hidden=mono;$('leyenda').hidden=mono;
@@ -345,7 +348,7 @@ footer a{color:var(--azulF)}
 
     // tiles
     var t='';
-    t+='<div class="tile"><b>'+total+' semanas</b><span>'+(mono?'para ti':'por progenitor')+': '+obl+' obligatorias, '+flex+' flexibles y '+guard+' para guardar</span></div>';
+    t+='<div class="tile"><b>'+total+' semanas</b><span>'+(mono?'para ti':'por progenitor')+': '+obl+' obligatorias, '+flex+' flexibles'+(guard?' y '+guard+' de cuidado hasta los 8 años':'')+' · '+c.norma+'</span></div>';
     t+='<div class="tile"><b>'+fmt(cobertura)+'</b><span>último día con alguien en casa</span></div>';
     t+='<div class="tile"><b>'+fmt(labSig(addD(finA,1)))+'</b><span>'+nA+' vuelve al trabajo</span></div>';
     if(!mono)t+='<div class="tile"><b>'+fmt(labSig(addD(finB,1)))+'</b><span>'+nB+' vuelve al trabajo</span></div>';
@@ -374,14 +377,16 @@ footer a{color:var(--azulF)}
 
     // fechas
     var f='';
-    function fila(d,q){f+='<tr><td><b>'+fmt(d)+'</b></td><td>'+q+'</td></tr>'}
+    var filas=[];function fila(d,q){filas.push([d,q])}
     fila(nac,'Nacimiento. Empiezan las '+obl+' semanas obligatorias'+(mono?'.':' de los dos.'));
     fila(finObl,'Terminan las obligatorias. A partir de aquí las flexibles se colocan como queráis.');
     fila(labSig(addD(finA,1)),nA+' se incorpora al trabajo.');
     if(!mono)fila(labSig(addD(finB,1)),nB+' se incorpora al trabajo.');
     fila(lact,'El bebé cumple 9 meses: hasta aquí llega la hora de lactancia, que se puede acumular en días.');
     fila(lim12,'El bebé cumple 12 meses: fecha límite para las semanas flexibles.');
-    fila(lim8,'El hijo cumple 8 años: fecha límite para las '+guard+' semanas guardadas.');
+    c.tramos.forEach(function(t){if(t.desde>ReglasPermiso.aISO(nac))fila(new Date(t.desde+'T00:00:00'),'Desde este día se puede'+(t.semanas>1?'n':'')+' solicitar '+t.texto+'. Antes no se puede'+(t.semanas>1?'n':'')+' programar.')});
+    if(guard)fila(lim8,'El hijo cumple 8 años: fecha límite para las '+guard+' semanas de cuidado.');
+    filas.sort(function(x,y){return x[0]-y[0]}).forEach(function(r){f+='<tr><td><b>'+fmt(r[0])+'</b></td><td>'+r[1]+'</td></tr>'});
     $('fechas').innerHTML=f;
   }
   var tt;

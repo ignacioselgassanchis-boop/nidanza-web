@@ -220,7 +220,7 @@ body.arrastrando .d.click:hover{box-shadow:none}
 .cinta{min-width:640px;display:grid;gap:2px}
 .cinta .row{display:grid;grid-template-columns:74px 1fr;align-items:center;gap:9px}
 .cinta .lbl{font-size:9.5px;font-weight:700;text-transform:uppercase;letter-spacing:.05em;color:var(--tinta2);text-align:right;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.track{display:grid;grid-template-columns:repeat(52,1fr);gap:1.5px}
+.track{display:grid;grid-template-columns:repeat(var(--nsem,52),1fr);gap:1.5px}
 .mruler{align-items:end}
 .mruler span{font-size:9.5px;font-weight:700;letter-spacing:.02em;color:var(--tinta2);border-left:1px solid var(--linea);padding-left:4px;white-space:nowrap;overflow:visible;position:relative;z-index:1}
 .tick{height:11px;border-radius:3px;background:#F2DDC0}
@@ -583,7 +583,7 @@ html,body{overscroll-behavior-y:contain}
       <div class="bajo">
         <section class="tarjeta b8" id="b8"></section>
         <section class="tarjeta"><div class="tit-b">Cómo queda el año</div><div class="res" id="res"></div></section>
-        <section class="tarjeta"><div class="tit-b">Las 52 semanas de un vistazo</div>
+        <section class="tarjeta"><div class="tit-b">Los 18 meses de un vistazo</div>
           <div class="cinta-box"><div class="cinta" id="cinta"></div></div>
           <button type="button" class="mini" id="btAnualCinta" style="margin-top:10px">Descargar el año en A4</button></section>
         <section class="tarjeta"><div class="tit-b">Qué es cada color</div><div class="leyenda" id="leyenda"></div></section>
@@ -686,8 +686,8 @@ html,body{overscroll-behavior-y:contain}
       </label>
       <label class="f">Tipo de familia
         <select id="familia">
-          <option value="bi">Dos progenitores · 19 sem. cada uno</option>
-          <option value="mono">Monoparental · 32 semanas</option>
+          <option value="bi" data-cifra="bi">Dos progenitores · 20 sem. cada uno</option>
+          <option value="mono" data-cifra="mono">Monoparental · 34 semanas</option>
         </select>
       </label>
       <label class="f">Bebés que nacen
@@ -800,15 +800,15 @@ html,body{overscroll-behavior-y:contain}
       <p>Las seis primeras semanas tras el parto son obligatorias, seguidas, a jornada completa y para los dos progenitores a la vez. No se pueden mover ni fraccionar, así que son lo único que viene puesto de salida.</p>
     </div>
     <div class="g-item" style="--gc:var(--c1)">
-      <div class="tag">11 semanas · 77 días</div>
+      <div class="tag" data-cifra="flex">11 semanas · 77 días</div>
       <h4>Permiso flexible</h4>
       <p>El resto del permiso retribuido del primer año. Se pide <b>por semanas completas</b>, y la semana <b>arranca el día que pulsas</b>: si marcas un lunes 26, coges del 26 al domingo 2. No tiene que empezar en lunes ni encajar con la semana del parto. Una rayita blanca en el calendario señala dónde empieza cada una.</p>
       <p>Hay que avisar a la empresa con 15 días, no se pueden pisar dos semanas de la misma persona, y lo que no se use antes de los 12 meses se pierde.</p>
     </div>
     <div class="g-item" style="--gc:var(--tinta2)">
-      <div class="tag">2 semanas · hasta los 8 años</div>
-      <h4>Las dos extra</h4>
-      <p>Novedad de 2026: dos semanas retribuidas más que no caducan al año, se pueden guardar hasta que el peque cumpla 8. Están en su <b>bloque propio bajo el calendario</b>, porque van en otra escala de tiempo. Ahí decides si las traes al primer año o las reservas.</p>
+      <div class="tag" data-cifra="cuid">3 semanas · hasta los 8 años</div>
+      <h4>Las semanas de cuidado</h4>
+      <p>Semanas retribuidas que no caducan al año: se pueden guardar hasta que el peque cumpla 8. Son 3 si nace desde el 26 de noviembre de 2026 (RDL 42/2026; la 3.ª no se puede solicitar hasta el 1 de marzo de 2027) y 2 si nació entre el 2 de agosto de 2024 y el 25 de noviembre de 2026. Están en su <b>bloque propio bajo el calendario</b>, porque van en otra escala de tiempo. Ahí decides si las traes al primer año o las reservas.</p>
     </div>
     <div class="g-item" style="--gc:var(--c2)">
       <div class="tag">días laborables</div>
@@ -856,8 +856,8 @@ html,body{overscroll-behavior-y:contain}
     <button type="button" class="hoja-x" data-cerrar aria-label="Cerrar">✕</button></div>
   <div class="hoja-cuerpo notas">
     <ul>
-      <li><b>19 semanas por progenitor</b> desde el 1 de enero de 2026 (Real Decreto-ley 9/2025): 6 obligatorias, 11 flexibles hasta los 12 meses y 2 guardables hasta los 8 años. En familias monoparentales, 32 (28 en el primer año + 4 hasta los 8). En partos múltiples, una semana más por progenitor por cada hijo a partir del segundo, y otra más si el hijo tiene discapacidad (art. 48.6 ET); en Ajustes se indica y el cupo crece solo. Prestación del 100 % de la base reguladora.</li>
-      <li>Las semanas flexibles se disfrutan <b>en periodos semanales</b>, con 15 días de preaviso, y a jornada parcial solo si hay acuerdo con la empresa.</li>
+      <li>El cupo depende de la <b>fecha de nacimiento</b> (o de adopción) y el simulador lo elige solo. <b>Desde el 26 de noviembre de 2026</b> (Real Decreto-ley 42/2026): <b>20 semanas por progenitor</b>, 6 obligatorias, 11 flexibles hasta los 12 meses y 3 de cuidado hasta los 8 años, la 3.ª solicitable desde el 1 de marzo de 2027; en familias monoparentales, 34 (6 + 22 + 6). <b>Del 31 de julio de 2025 al 25 de noviembre de 2026</b> (Real Decreto-ley 9/2025): 19 semanas, 6 + 11 + 2 hasta los 8 años, solicitables desde el 1 de enero de 2026; monoparental, 32 (6 + 22 + 4). No hay efecto retroactivo: un nacimiento anterior al 26 de noviembre no suma la semana nueva. En partos múltiples, una semana más por progenitor por cada hijo a partir del segundo, y otra más si el hijo tiene discapacidad (art. 48.6 ET); en Ajustes se indica y el cupo crece solo. Prestación del 100 % de la base reguladora.</li>
+      <li>Las semanas son <b>intransferibles</b>: no se pueden ceder al otro progenitor. Las 6 obligatorias van a jornada completa; las flexibles y las de cuidado se disfrutan <b>en periodos semanales</b>, con 15 días de preaviso como mínimo, y a jornada parcial solo si hay acuerdo con la empresa.</li>
       <li>La madre biológica puede adelantar hasta 4 semanas antes de la fecha prevista de parto. Este simulador arranca el día del nacimiento.</li>
       <li>Festivos de 2026: <b>Resolución de 17 de octubre de 2025 de la Dirección General de Trabajo</b> (BOE de 28/10/2025). Los dos festivos locales por municipio no salen ahí, los rellenas tú.</li>
       <li>De <b>2027 en adelante</b> no hay todavía resolución estatal consolidada, así que el simulador los genera aplicando las reglas de cada comunidad y los marca como previstos. Varias comunidades ya han aprobado su decreto de 2027 por separado: si el tuyo está publicado, compáralo.</li>
@@ -964,8 +964,8 @@ html,body{overscroll-behavior-y:contain}
     </div>
     <fieldset class="campo">
       <legend>¿Quiénes sois?</legend>
-      <label class="f chk"><input type="radio" name="obFam" value="bi" checked>Dos progenitores · 19 semanas cada uno</label>
-      <label class="f chk"><input type="radio" name="obFam" value="mono">Familia monoparental · 32 semanas</label>
+      <label class="f chk"><input type="radio" name="obFam" value="bi" checked><span data-cifra="bi-largo">Dos progenitores · 20 semanas cada uno</span></label>
+      <label class="f chk"><input type="radio" name="obFam" value="mono"><span data-cifra="mono-largo">Familia monoparental · 34 semanas</span></label>
     </fieldset>
     <fieldset class="campo">
       <legend>¿Cuántos bebés vienen?</legend>
@@ -1204,6 +1204,7 @@ html,body{overscroll-behavior-y:contain}
   </form>
 </div>
 
+<script src="../reglas-permiso.js"></script>
 <script>
 "use strict";
 
@@ -1398,12 +1399,18 @@ function perDe(d){
 }
 
 /* ===== estado ===== */
-const H=365, NSEM=52, TOPE=358;   // H: días del primer año · TOPE: último día en que puede arrancar una semana dentro de él
+/* H: días que enseña el calendario (18 meses desde el nacimiento, para poder colocar vacaciones después del
+   permiso, art. 38.3 ET) · NSEM: semanas de la cinta · TOPE: último día en que puede arrancar una semana de
+   permiso flexible dentro del primer año. Cada bolsa conserva su propio plazo (permiso 12 meses, lactancia 9 o 12). */
+const MESES_CAL=18;
+let H=548, NSEM=79;
+const TOPE=358;
 const hoy=new Date();
 const S={
   nac: iso(addDays(new Date(hoy.getFullYear(),hoy.getMonth(),hoy.getDate()),100)),
   ca:'cv', loc:['22/01','pascua+8'],
   familia:'bi', adic:false,
+  lacAmbos:false,  // lactancia de los dos con la misma duración y régimen: se alarga hasta los 12 meses (art. 37.4 ET)
   hijos:1,       // bebés que nacen: 2 = mellizos, 3 = trillizos (una semana más por cada uno a partir del segundo)
   disc:false,    // hijo con discapacidad: una semana más (art. 48.6 ET)
   brush:{p:'a',t:'permiso'},
@@ -1420,10 +1427,31 @@ const S={
   tramites:{}
 };
 const bi=()=>S.familia==='bi';
+function fijaH(){ const n=parseISO(S.nac); H=Math.round((new Date(n.getFullYear(),n.getMonth()+MESES_CAL,n.getDate())-n)/MS); NSEM=Math.ceil(H/7); }
+fijaH();
 // primer día en que el peque ya tiene 9 meses: la lactancia acumulada tiene que quedar antes
 const lim9=()=>{const n=parseISO(S.nac);return Math.round((new Date(n.getFullYear(),n.getMonth()+9,n.getDate())-n)/MS);};
+const lim12=()=>{const n=parseISO(S.nac);return Math.round((new Date(n.getFullYear()+1,n.getMonth(),n.getDate())-n)/MS);};
+// fin de la lactancia: 9 meses; 12 si los dos progenitores la ejercen con la misma duración y régimen
+const lactAmbos=()=>bi()&&S.lacAmbos;
+const limLact=()=>lactAmbos()?lim12():lim9();
+const limLactTxt=()=>lactAmbos()?'12 meses':'9 meses';
 const semExtra=()=>Math.max(0,(S.hijos||1)-1)+(S.disc?1:0);   // por progenitor: +1 por cada hijo desde el segundo, +1 por discapacidad
-const cupoSem=()=>{const base=bi()?11:22, extra=semExtra(), flex=base+extra, ad=bi()?2:4; return {base, extra, flex, ad:S.adic?ad:0, disp:flex+(S.adic?ad:0)};};
+// cupo según la fecha de nacimiento (régimen y cifras en /reglas-permiso.js)
+const opCupo=()=>({mono:!bi(),hijos:S.hijos,disc:S.disc});
+const cupoSem=()=>{const c=ReglasPermiso.cupo(S.nac,opCupo()), ad=c.cuidado; return {base:c.base, extra:c.extra, flex:c.flex, cuid:ad, ad:S.adic?ad:0, disp:c.flex+(S.adic?ad:0)};};
+/* Semanas de cuidado traídas al primer año: las que aún no se pueden solicitar (RDL 42/2026: la 3.ª, hasta
+   el 01/03/2027) no pueden empezar antes. cierreCuidado dice qué tramo se rompería al poner una semana en el día i. */
+const tramosCerrados=()=>{const nac=parseISO(S.nac);
+  return ReglasPermiso.cupo(S.nac,opCupo()).tramos.map(t=>{const d=parseISO(t.desde);
+    return {t, iT:Math.round((d-nac)/MS), max:ReglasPermiso.maxSemanasHasta(S.nac,opCupo(),addDays(d,-1))};}).filter(x=>x.iT>0);};
+function cierreCuidado(P,i){
+  if(!S.adic) return null;
+  for(const x of tramosCerrados()) if(i<x.iT&&[...P.sem].filter(s=>s>=OBL&&s<x.iT).length+1>x.max) return x;
+  return null;
+}
+const cierreTxt=x=>'Antes del '+ReglasPermiso.fechaLarga(x.t.desde)+' caben '+x.max+' semanas además de las obligatorias: '+
+  x.t.texto+' no se puede'+(x.t.semanas>1?'n':'')+' solicitar hasta ese día.';
 // vacaciones disponibles = las del año + las que el embarazo o el permiso dejaron sin disfrutar (art. 38.3 ET).
 // Un docente no tiene bolsa anual (la suya es el calendario escolar), pero sí puede arrastrar días sin disfrutar:
 // si la baja por riesgo cayó en agosto, ese periodo vacacional se recupera en otra fecha igual que el de cualquiera.
@@ -1490,8 +1518,8 @@ function encadenar(k){
         i++;
       }
     };
-    // la lactancia primero, que caduca a los 9 meses; las vacaciones no tienen esa prisa
-    gasta(P.lacTot,P.lac,Math.min(H,lim9()));
+    // la lactancia primero, que caduca a los 9 (o 12) meses; las vacaciones no tienen esa prisa
+    gasta(P.lacTot,P.lac,Math.min(H,limLact()));
     gasta(vacDisp(P),P.vac,H);
   });
 }
@@ -1612,7 +1640,7 @@ function vuelta(dias,k){
    las horas de su jornada. Así el permiso fraccionado sale bien solo: los días de casa no suman.
    Los propios días de lactancia se cuentan como trabajados para no morder la cola. */
 function lactCalc(k,R){
-  const P=S[k], fin=Math.min(H,lim9()); let lab=0, trab=0;
+  const P=S[k], fin=Math.min(H,limLact()); let lab=0, trab=0;
   for(let i=0;i<fin;i++){
     const x=R.dias[i]; if(!esLaborable(x.d)) continue;
     lab++;
@@ -1654,7 +1682,7 @@ const TIP={
   permiso:'El resto del permiso retribuido del primer año. Se piden <b>por semanas completas</b>, y la semana arranca el día que pulsas: si marcas un lunes 26, coges del 26 al domingo 2. Hay que avisar a la empresa con 15 días, y lo que no se use antes de los 12 meses se pierde. Las <b>2 semanas extra</b> no caducan al año: se pueden guardar hasta que el peque cumpla 8.',
   esc:'Bloques fijos de Navidad a Reyes, Semana Santa y Pascua, el verano y la fiesta grande de la comunidad. Son orientativos y editables. <b>Gastar permiso encima es tirarlo</b>, porque ya estarías en casa igual.',
   vac:'Se cuentan en <b>días de trabajo</b>, no naturales: los fines de semana y festivos que caen dentro de un tramo salen gratis y se rellenan solos. Por eso colocarlas sobre Fallas o Semana Santa estira la cobertura.',
-  lact:'La hora diaria de lactancia hasta los 9 meses, juntada en un bloque de días seguidos. De serie vienen <b>15 días</b>, la cifra habitual. <b>Manda tu convenio</b>: si fija otra (el personal docente suele tenerla aparte), cámbiala abajo. Si prefieres, marca la casilla y se calcula desde tu calendario: una hora por bebé por cada día que trabajas antes de los 9 meses, entre tu jornada.'
+  lact:'La hora diaria de lactancia hasta los 9 meses (12 si la cogéis los dos con la misma duración y régimen), juntada en un bloque de días seguidos. De serie vienen <b>15 días</b>, la cifra habitual. <b>Manda tu convenio</b>: si fija otra (el personal docente suele tenerla aparte), cámbiala abajo. Si prefieres, marca la casilla y se calcula desde tu calendario: una hora por bebé por cada día que trabajas antes de los 9 meses, entre tu jornada.'
 };
 
 function clicDia(i){
@@ -1670,6 +1698,8 @@ function clicDia(i){
     } else {
       if(i>TOPE){ hint('La semana tiene que caber antes de los 12 meses: el último arranque posible es el '+fmt(addDays(nac,TOPE))+'.'); return; }
       if(flexUsadas(P)>=cupoSem().disp){ hint('No quedan semanas de permiso en la cuenta de '+P.nom+'.'); return; }
+      const cc=cierreCuidado(P,i);
+      if(cc){ hint(cierreTxt(cc)); return; }
       if(solapa(P,i)){ hint('Se pisaría con otra semana ya cogida de '+P.nom+'. Empieza más tarde o quita antes la de al lado.'); return; }
       const pz=pisa(P,i);
       if(pz.n){ hint('Esa semana pisa '+pisaTxt(P,pz)+'. Quítalos antes o empieza otra semana.'); return; }
@@ -1679,7 +1709,7 @@ function clicDia(i){
     }
   } else {
     const set=t==='vac'?P.vac:P.lac, tot=t==='vac'?vacDisp(P):P.lacTot;
-    if(t==='lact'&&i>=lim9()){ hint('La lactancia acumulada tiene que quedar antes de los 9 meses: como tarde el '+fmt(addDays(nac,lim9()-1))+'.'); return; }
+    if(t==='lact'&&i>=limLact()){ hint('La lactancia acumulada tiene que quedar antes de los '+limLactTxt()+': como tarde el '+fmt(addDays(nac,limLact()-1))+'.'); return; }
     if(!esLaborable(d)){ hint(esFinde(d)?'Fin de semana: no gasta días. Se rellena solo si queda dentro de un tramo.':'Festivo: no gasta días. Se rellena solo si queda dentro de un tramo.'); return; }
     if(semanaDe(P,i)){ hint('Ese día ya está cubierto con permiso.'); return; }
     if((t==='vac'?P.lac:P.vac).has(i)){ hint('Ese día ya '+(t==='vac'?'es lactancia acumulada':'son vacaciones')+' de '+P.nom+'. Quítalo antes.'); return; }
@@ -1705,7 +1735,7 @@ function marcado(P,t,i){
 // ¿este día puede consumir cuenta? (findes, festivos y días ya cubiertos no cuentan)
 function util(P,t,i){
   if(t==='permiso') return true;
-  if(t==='lact'&&i>=lim9()) return false;
+  if(t==='lact'&&i>=limLact()) return false;
   const d=addDays(parseISO(S.nac),i);
   return esLaborable(d)&&!semanaDe(P,i)&&!escDia(P,d)&&!(t==='vac'?P.lac:P.vac).has(i);
 }
@@ -1775,6 +1805,7 @@ function aplicaRango(lo,hi,borrar){
       for(let s=lo;s<=hi;s+=7){
         if(s>TOPE){ motivo='se sale del primer año'; break; }
         if(flexUsadas(P)>=cupoSem().disp){ motivo='se acabó la cuenta de '+P.nom; break; }
+        { const cc=cierreCuidado(P,s); if(cc){ motivo=cc.t.texto+' no se puede'+(cc.t.semanas>1?'n':'')+' programar antes del '+ReglasPermiso.fechaLarga(cc.t.desde); continue; } }
         if(solapa(P,s)){ motivo='choca con otra semana ya cogida'; continue; }
         if(pisa(P,s).n){ motivo='pisa vacaciones o lactancia ya puestas'; continue; }
         P.sem.add(s); n++;
@@ -1792,7 +1823,7 @@ function aplicaRango(lo,hi,borrar){
       for(let i=lo;i<=hi;i++){
         const d=addDays(nac,i);
         if(set.has(i)) continue;
-        if(t==='lact'&&i>=lim9()){ motivo='la lactancia acumulada acaba a los 9 meses'; break; }
+        if(t==='lact'&&i>=limLact()){ motivo='la lactancia acumulada acaba a los '+limLactTxt(); break; }
         if(!esLaborable(d)||semanaDe(P,i)||escDia(P,d)||(t==='vac'?P.lac:P.vac).has(i)){ saltados++; continue; }
         if(set.size>=tot){ motivo='se acabó la cuenta'; break; }
         set.add(i); n++;
@@ -1813,7 +1844,7 @@ document.addEventListener('pointercancel',cancelaDrag);
 window.addEventListener('blur',cancelaDrag);
 
 function pintaCinta(R){
-  const c=$('cinta'); c.innerHTML='';
+  const c=$('cinta'); c.innerHTML=''; c.style.setProperty('--nsem',NSEM);
   const nac=R.nac;
   const fila=(lbl,cont)=>{const r=document.createElement('div');r.className='row';
     const l=document.createElement('div');l.className='lbl';l.textContent=lbl;l.title=lbl;r.appendChild(l);r.appendChild(cont);c.appendChild(r);};
@@ -1874,7 +1905,7 @@ function pintaCinta(R){
 function pintaMeses(R){
   const cont=$('meses'); cont.innerHTML='';
   const nac=R.nac, idx=new Map(R.dias.map(x=>[iso(x.d),x]));
-  const fin=addDays(nac,364);
+  const fin=addDays(nac,H-1);
   let cur=new Date(nac.getFullYear(),nac.getMonth(),1);
   const tope=new Date(fin.getFullYear(),fin.getMonth(),1);
   while(cur<=tope){ cont.appendChild(mesEl(cur,idx,nac)); cur=new Date(cur.getFullYear(),cur.getMonth()+1,1); }
@@ -2017,7 +2048,7 @@ function instantanea(){
   return {esquema:ESQUEMA,guardado:new Date().toISOString(),
           uid:(SES&&SES.user&&SES.user.id)||DUENO||null,
           nac:S.nac,ca:S.ca,loc:S.loc,
-          familia:S.familia,adic:S.adic,hijos:S.hijos,disc:S.disc,a:p('a'),b:p('b'),
+          familia:S.familia,adic:S.adic,lacAmbos:S.lacAmbos,hijos:S.hijos,disc:S.disc,a:p('a'),b:p('b'),
           perfil:{apodo:S.perfil.apodo,progenitores:S.perfil.progenitores.slice(0,2),
                   comunidad:S.perfil.comunidad,docente:S.perfil.docente,
                   docenteQuien:S.perfil.docenteQuien,onboardingHecho:S.perfil.onboardingHecho},
@@ -2097,8 +2128,9 @@ async function cargar(){
 }
 function aplica(d){
   if(!d||!d.nac||!CCAA[d.ca]) return false;
-  S.nac=d.nac; S.ca=d.ca; S.familia=d.familia==='mono'?'mono':'bi';
+  S.nac=d.nac; fijaH(); S.ca=d.ca; S.familia=d.familia==='mono'?'mono':'bi';
   S.adic=d.adic!==false;   // un reparto guardado antes conserva su ajuste tal cual
+  S.lacAmbos=d.lacAmbos===true;
   S.hijos=[1,2,3].includes(+d.hijos)?+d.hijos:1;
   S.disc=d.disc===true;
   S.loc=Array.isArray(d.loc)?d.loc.slice(0,2):S.loc;
@@ -2690,7 +2722,7 @@ function fusiona(base, rem, loc){
   const J=JSON.stringify;
   const esc=(b,r,l)=>J(l)!==J(b)?l:r;
   const out=JSON.parse(J(rem));
-  ['nac','ca','familia','adic','hijos','disc','loc','perfil'].forEach(k=>{ out[k]=esc(base[k],rem[k],loc[k]); });
+  ['nac','ca','familia','adic','lacAmbos','hijos','disc','loc','perfil'].forEach(k=>{ out[k]=esc(base[k],rem[k],loc[k]); });
   ['a','b'].forEach(k=>{
     const B=base[k]||{}, R=rem[k]||{}, L=loc[k]||{}, O=out[k]=out[k]||{};
     ['nom','vacTot','vacPrev','lacTot','doc','esc'].forEach(c=>{ O[c]=esc(B[c],R[c],L[c]); });
@@ -3026,7 +3058,7 @@ const REGLAS={
   obl:['6 semanas seguidas','desde el parto','no se puede quitar'],
   permiso:['por semanas enteras','antes de los 12 meses','15 días de preaviso'],
   vac:['solo días laborables','findes y festivos salen gratis'],
-  lact:['solo días laborables','antes de los 9 meses','según convenio'],
+  lact:['solo días laborables','antes de los 9 meses (12 si la cogéis los dos)','según convenio'],
   esc:['bloques fijos','orientativo y editable']
 };
 
@@ -3036,10 +3068,14 @@ function inicial(){
   ['a','b'].forEach(k=>{S[k].sem=new Set(); S[k].vac=new Set(); S[k].lac=new Set();});
   for(let i=0;i<6;i++){ S.a.sem.add(i*7); if(bi()) S.b.sem.add(i*7); }
 }
-// si el cupo baja (se devuelven las 2 semanas de hasta los 8 años), sobran semanas puestas
+// si el cupo baja (se devuelven las semanas de hasta los 8 años o cambia la fecha), sobran semanas puestas
+// si la lactancia vuelve a acabar a los 9 meses, se quitan los días que quedan fuera
+function recortaLact(){ const l=limLact(); ['a','b'].forEach(k=>[...S[k].lac].forEach(i=>{ if(i>=l) S[k].lac.delete(i); })); }
 function recortaSem(P){
   const max=cupoSem().disp;
   while(flexUsadas(P)>max) P.sem.delete(Math.max.apply(null,[...P.sem].filter(s=>s>=OBL)));
+  if(S.adic) tramosCerrados().forEach(x=>{ let antes;
+    while((antes=[...P.sem].filter(s=>s>=OBL&&s<x.iT)).length>x.max) P.sem.delete(Math.max.apply(null,antes)); });
 }
 
 /* ===== avisos =====
@@ -3154,15 +3190,28 @@ function enganchaPastillas(){
   });
 }
 
+/* las cifras de las etiquetas dependen de la fecha de nacimiento */
+function pintaCifras(){
+  const b=ReglasPermiso.cupo(S.nac,{mono:false}), m=ReglasPermiso.cupo(S.nac,{mono:true});
+  const T={bi:'Dos progenitores · '+b.total+' sem. cada uno', 'bi-largo':'Dos progenitores · '+b.total+' semanas cada uno',
+    mono:'Monoparental · '+m.total+' semanas', 'mono-largo':'Familia monoparental · '+m.total+' semanas',
+    flex:b.base+' semanas · '+b.base*7+' días', cuid:b.cuidado+' semanas · hasta los 8 años'};
+  document.querySelectorAll('[data-cifra]').forEach(el=>{ const t=T[el.dataset.cifra]; if(t) el.textContent=t; });
+}
+
 /* ===== bloques bajo el calendario ===== */
-/* Las 2 semanas de hasta los 8 años van en otra escala de tiempo: fuera de la rejilla del primer año. */
+/* Las semanas de hasta los 8 años van en otra escala de tiempo: fuera de la rejilla del primer año. */
 function pintaB8(){
-  const ad=bi()?2:4, d=ad*7;
+  const ad=cupoSem().cuid, d=ad*7;
+  $('b8').hidden=!ad;
+  if(!ad) return;
+  const cerr=ReglasPermiso.cupo(S.nac,opCupo()).tramos.filter(t=>t.desde>S.nac);
   $('b8').innerHTML=
     '<span class="ic" aria-hidden="true"><svg viewBox="0 0 18 18"><use href="#i-8"></use></svg></span>'+
     '<span class="tx"><b>'+ad+' semanas · hasta los 8 años</b><small>'+
       (S.adic? d+' d sumados al permiso flexible del primer año'
              : d+' d reservados: no caducan hasta que cumpla 8')+
+      cerr.map(t=>' · '+t.texto+', desde el '+ReglasPermiso.fechaLarga(t.desde)).join('')+
     '</small></span>'+
     '<label><input type="checkbox" id="adic"'+(S.adic?' checked':'')+'>traerlas al primer año</label>';
   $('adic').addEventListener('change',()=>{
@@ -3223,7 +3272,7 @@ function render(op){
   saneaBolsas(S.a); saneaBolsas(S.b);
   let R=calcular();
   if(aplicaLactAuto(R)) R=calcular();   // el total de lactancia depende de lo pintado
-  pintaMeses(R); pintaB8(); pintaRes(R); pintaCinta(R); pintaLeyenda(); pintaPaleta(R);
+  pintaMeses(R); pintaB8(); pintaCifras(); pintaRes(R); pintaCinta(R); pintaLeyenda(); pintaPaleta(R);
   if(!(op&&op.vivo)) pintaHojaBolsa();
   guardar();
 }
@@ -3251,7 +3300,7 @@ function pintaHojaBolsa(){
     const porque=extra?' ('+base+' más '+extra+' por '+[S.hijos>1?(S.hijos===2?'parto de mellizos':'parto de trillizos'):'',S.disc?'discapacidad del hijo':''].filter(Boolean).join(' y ')+')':'';
     o+='<p>Ahora mismo: <b>'+flex+' semanas</b> del primer año'+porque+
        (ad?' más las <b>'+ad+' de hasta los 8 años</b>, que has traído a este calendario':'')+
-       '. Las 2 semanas que no caducan al año se manejan en su bloque, bajo el calendario.</p>';
+       '.'+(cupoSem().cuid?' Las '+cupoSem().cuid+' semanas que no caducan al año se manejan en su bloque, bajo el calendario.':'')+'</p>';
   }
   if(t==='vac'){
     o+=(P.doc?'':'<div class="ver">Total del año <input type="number" min="0" max="60" value="'+P.vacTot+
@@ -3269,7 +3318,7 @@ function pintaHojaBolsa(){
     const quien=P.nom, bebes=(S.hijos||1)>1?' × '+S.hijos+' bebés':'';
     o+='<div class="tit-b" style="margin-top:16px">La cuenta</div>'+
        '<p>Con lo que hay pintado, '+esc(quien)+(vuelta?' vuelve al trabajo el <b>'+fmt(vuelta)+'</b> y':'')+
-       ' trabaja <b>'+c.trab+' días laborables</b> antes de los 9 meses (de '+c.lab+' posibles). '+
+       ' trabaja <b>'+c.trab+' días laborables</b> antes de los '+limLactTxt()+' (de '+c.lab+' posibles). '+
        'Una hora por día'+bebes+' son <b>'+c.horas+' horas</b>; entre una jornada de '+c.jor+' h, <b>'+c.dias+(c.dias===1?' día':' días')+'</b>. '+
        'Si mueves una semana de permiso, la cuenta cambia sola.</p>'+
        '<div class="ver">Jornada <input type="number" min="4" max="12" step="0.5" value="'+P.jornada+
@@ -3277,7 +3326,12 @@ function pintaHojaBolsa(){
        '<label class="f chk" style="margin:8px 0"><input type="checkbox" data-lacauto="1"'+(P.lacAuto?' checked':'')+'>Calcular los días desde el calendario</label>'+
        '<div class="ver">Total <input type="number" min="0" max="40" value="'+P.lacTot+'"'+(P.lacAuto?' disabled':'')+
        ' data-tot="lac" aria-label="Total de días de lactancia"> días laborables</div>'+
-       (P.lacAuto?'':'<p class="ayuda" style="margin-top:4px">De serie son <b>15 días</b>, la cifra habitual. Manda tu convenio: si fija otra, cámbiala aquí. Si marcas la casilla, se calcula desde tu calendario (una hora por día trabajado hasta los 9 meses).</p>');
+       (P.lacAuto?'':'<p class="ayuda" style="margin-top:4px">De serie son <b>15 días</b>, la cifra habitual. Manda tu convenio: si fija otra, cámbiala aquí. Si marcas la casilla, se calcula desde tu calendario (una hora por día trabajado hasta los '+limLactTxt()+').</p>')+
+       (bi()?'<label class="f chk" style="margin:8px 0"><input type="checkbox" data-lacambos="1"'+(S.lacAmbos?' checked':'')+'>La cogemos los dos, igual: hasta los 12 meses</label>'+
+         '<p class="ayuda" style="margin-top:4px">Si los dos progenitores la ejercen con la <b>misma duración y régimen</b>, se alarga hasta que el bebé cumple 12 meses (art. 37.4 ET), '+
+         'con <b>reducción proporcional del salario a partir del mes 9</b>. Para ese tramo la Seguridad Social tiene la prestación de corresponsabilidad en el cuidado del lactante, que solo se reconoce a uno de los dos. Acumularla en días depende de tu convenio.</p>'+
+         (S.lacAmbos&&(S.a.lacTot!==S.b.lacTot||S.a.lacAuto!==S.b.lacAuto)?'<p class="ayuda" style="margin-top:4px"><b>Ojo:</b> '+esc(S.a.nom)+' tiene '+S.a.lacTot+' días y '+esc(S.b.nom)+' '+S.b.lacTot+'. Para llegar a los 12 meses tiene que ser con la misma duración y régimen.</p>':'')
+       :'');
   }
   if(t==='esc'){
     const E=P.esc, CE=CCAA[S.ca].esc, exn=CE.ex?EXNOM[CE.ex]:null;
@@ -3314,6 +3368,9 @@ function pintaHojaBolsa(){
   });
   c.querySelectorAll('[data-lacauto]').forEach(inp=>{
     inp.addEventListener('change',()=>{ P.lacAuto=inp.checked; render(); });
+  });
+  c.querySelectorAll('[data-lacambos]').forEach(inp=>{
+    inp.addEventListener('change',()=>{ S.lacAmbos=inp.checked; recortaLact(); render(); });
   });
   c.querySelectorAll('[data-vprev]').forEach(inp=>{
     const lee=()=>{
@@ -3492,6 +3549,7 @@ function fijaFamilia(v){
   S.familia=v==='mono'?'mono':'bi';
   if(!bi()){
     S.b.sem=new Set(); S.b.vac=new Set(); S.b.lac=new Set();
+    recortaLact();   // sin pareja, la lactancia vuelve a acabar a los 9 meses
     if(S.brush.p==='b') S.brush={p:'a',t:'permiso'};
   } else if(CONFIG){
     for(let i=0;i<6;i++) S.b.sem.add(i*7);   // el otro progenitor también tiene sus 6 obligatorias
@@ -3906,7 +3964,7 @@ const TRAMITES=[
   d:'Entre un octavo y la mitad de la jornada, hasta que el niño cumple 12 años, con reducción proporcional del sueldo. Se pide por escrito con 15 días de antelación; la empresa no puede negarla, solo discutir el horario.',
   c:(n)=>'si se quiere'},
  {f:'La vuelta',id:'parental8',t:'Recordar el permiso parental de 8 semanas',
-  d:'Sin sueldo, hasta los 8 años del niño, por progenitor. No se resta de las 19: es una reserva para un verano, una adaptación a la escuela o una mudanza.',
+  d:'Sin sueldo, hasta los 8 años del niño, por progenitor. No se resta del permiso de nacimiento: es una reserva para un verano, una adaptación a la escuela o una mudanza.',
   c:(n)=>'hasta los 8 años'}
 ];
 const FASES_TR=['Durante el embarazo','Antes del parto','Al nacer','La prestación','El primer año','La vuelta'];
@@ -4402,14 +4460,14 @@ const AN_COL={
 function construyeAnual(R,claves,nombres,apodo,gen,cupo,temporada,caNom){
   const D=pdfNuevo(842,595);
   const W=D.w, H=D.h, MI=40, MD=W-40;
-  const nac=R.nac, NS=52, X0=MI+92, X1=MD, GAP=2.2, cw=(X1-X0-GAP*(NS-1))/NS;
+  const nac=R.nac, NS=NSEM, X0=MI+92, X1=MD, GAP=2.2, cw=(X1-X0-GAP*(NS-1))/NS;
   const xw=w=>X0+w*(cw+GAP);
   const nomDe=k=>nombres[k]||('Progenitor '+k.toUpperCase());
   const lbl=(y,h,t)=>D.txt(MI,y+h/2+2.6,t.toUpperCase().slice(0,14),{tam:6.8,b:1,rgb:AN_COL.tinta2});
   // cabecera
   pdfLogo(D,MI,34,30);
   D.txt(MI+38,55,'Allonest',{b:1,tam:12});
-  D.txt(MI,88,(apodo?'El primer año de '+apodo:'El primer año')+': las 52 semanas de un vistazo',{b:1,tam:16});
+  D.txt(MI,88,(apodo?'Los primeros 18 meses de '+apodo:'Los primeros 18 meses')+': las '+NSEM+' semanas de un vistazo',{b:1,tam:16});
   D.txt(MI,104,'Nacimiento el '+pdfLarga(nac)+' · generado el '+pdfLarga(gen),{tam:9,rgb:PDF_GRIS});
   D.linea(MI,112,MD,112);
   // regla de meses: como en pantalla, la etiqueta en la semana en que cambia el mes
@@ -4449,7 +4507,7 @@ function construyeAnual(R,claves,nombres,apodo,gen,cupo,temporada,caNom){
   D.linea(MI,y,MD,y); y+=18;
   D.txt(MI,y,'Las cuentas',{b:1,tam:11}); y+=16;
   const cuenta=k=>{ let obl=0,perm=0,vac=0,lact=0;
-    for(let i=0;i<364;i++){const e=R.dias[i]&&R.dias[i][k]; if(e==='obl')obl++; else if(e==='permiso')perm++; else if(e==='vac')vac++; else if(e==='lact')lact++;}
+    for(let i=0;i<H;i++){const e=R.dias[i]&&R.dias[i][k]; if(e==='obl')obl++; else if(e==='permiso')perm++; else if(e==='vac')vac++; else if(e==='lact')lact++;}
     return {sem:Math.round((obl+perm)/7), vac, lact}; };
   const colx=[MI,MI+150,MI+300,MI+420,MI+560];
   ['','Semanas de permiso','Vacaciones','Lactancia','Vuelve al trabajo'].forEach((h,i)=>D.txt(colx[i],y,h,{tam:8,b:1,rgb:PDF_GRIS}));
@@ -4557,13 +4615,13 @@ async function exportarPdf(){
 
 async function exportarAnual(){
   const R=calcular(), claves=clavesExp();
-  const temporada=[]; for(let w=0;w<52;w++){ const ids=new Set(); let first=null;
+  const temporada=[]; for(let w=0;w<NSEM;w++){ const ids=new Set(); let first=null;
     for(let j=0;j<7;j++) perDe(addDays(R.nac,w*7+j)).forEach(p=>{ if(!ids.has(p.id)){ ids.add(p.id); if(!first) first=p.id; } });
     temporada.push(first?{col:PERCOL[first],nom:PERNOM[first]}:null); }
   const txt=construyeAnual(R,claves,{a:S.a.nom,b:S.b.nom},S.perfil.apodo,new Date(),cupoSem().disp,temporada,'en '+caCorta());
   const nom='primer-ano-'+limpiaNombre(S.perfil.apodo||'bebe')+'-'+S.nac+'.pdf';
   cierraHoja();
-  if(await compartirBin(btoa(txt),nom,'El primer año de un vistazo')){ hint('PDF listo para enviar o imprimir: '+nom); return; }
+  if(await compartirBin(btoa(txt),nom,'Los primeros 18 meses de un vistazo')){ hint('PDF listo para enviar o imprimir: '+nom); return; }
   const bytes=Uint8Array.from(txt,c=>c.charCodeAt(0));
   // en el móvil, la hoja de compartir; en el ordenador, descarga directa (Windows también «comparte» y despistaba)
   const movil=/Android|iPhone|iPad|iPod/i.test(navigator.userAgent);
@@ -4576,8 +4634,8 @@ async function exportarAnual(){
 function fijaFecha(v){
   if(!v) return;
   const primera=!CONFIG;
-  S.nac=v;
-  if(primera){ CONFIG=true; inicial(); }   // primera vez: solo las 6 semanas obligatorias
+  S.nac=v; fijaH(); recortaLact();
+  if(primera){ CONFIG=true; inicial(); } else { recortaSem(S.a); recortaSem(S.b); }   // otra fecha puede ser otro régimen   // primera vez: solo las 6 semanas obligatorias
   render();
   // la hoja de ajustes tapa la pantalla entera: si no se cierra, el calendario aparece
   // detrás y parece que no ha pasado nada

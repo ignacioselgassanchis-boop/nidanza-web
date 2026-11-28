@@ -5,11 +5,12 @@
    peticiones ni se tocan.
    Para publicar una versión nueva basta con subir VERSION: se descarga todo otra vez
    y se borran las cachés viejas. */
-const VERSION = 'allonest-v65';
+const VERSION = 'allonest-v67';
 
 const RECURSOS = [
   './',
   'index.html',
+  '../reglas-permiso.js',
   'manifest.webmanifest',
   'icons/icono.svg',
   'icons/icono-192.png',
