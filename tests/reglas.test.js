@@ -6,22 +6,21 @@ const R = require('../reglas-permiso.js');
 const BI = { mono: false }, MONO = { mono: true };
 const resumen = c => [c.obl, c.flex, c.cuidado, c.total];
 
-test('01/08/2024 · régimen anterior: 16 (6 + 10), sin semanas de cuidado', () => {
+test('01/08/2024 · antes del RDL 9/2025: se mantiene la lógica de siempre (6 + 11 + 2)', () => {
   assert.equal(R.regimen('2024-08-01').id, 'anterior');
-  assert.deepEqual(resumen(R.cupo('2024-08-01', BI)), [6, 10, 0, 16]);
-  assert.deepEqual(resumen(R.cupo('2024-08-01', MONO)), [6, 10, 0, 16]);
+  assert.deepEqual(resumen(R.cupo('2024-08-01', BI)), [6, 11, 2, 19]);
+  assert.deepEqual(resumen(R.cupo('2024-08-01', MONO)), [6, 22, 4, 32]);
 });
 
-test('02/08/2024 · entran las semanas de cuidado del RDL 9/2025 (primer año sin ampliar)', () => {
-  assert.equal(R.regimen('2024-08-02').id, 'rdl9-2025-retro');
-  assert.deepEqual(resumen(R.cupo('2024-08-02', BI)), [6, 10, 2, 18]);
-  assert.deepEqual(resumen(R.cupo('2024-08-02', MONO)), [6, 10, 4, 20]);
+test('02/08/2024 · RDL 9/2025: 19 (6 + 11 + 2) y 32 (6 + 22 + 4)', () => {
+  assert.equal(R.regimen('2024-08-02').id, 'rdl9-2025');
+  assert.deepEqual(resumen(R.cupo('2024-08-02', BI)), [6, 11, 2, 19]);
+  assert.deepEqual(resumen(R.cupo('2024-08-02', MONO)), [6, 22, 4, 32]);
 });
 
-test('30/07/2025 y 31/07/2025 · el primer año pasa a 17 semanas', () => {
-  assert.equal(R.cupo('2025-07-30', BI).total, 18);
-  assert.deepEqual(resumen(R.cupo('2025-07-31', BI)), [6, 11, 2, 19]);
-  assert.deepEqual(resumen(R.cupo('2025-07-31', MONO)), [6, 22, 4, 32]);
+test('las flexibles son siempre 11 (77 días, por semanas completas)', () => {
+  for (const f of ['2023-05-01', '2024-08-01', '2024-08-02', '2025-07-30', '2025-07-31', '2026-11-25', '2026-11-26', '2027-06-01'])
+    assert.equal(R.cupo(f, BI).flex * 7, 77, f);
 });
 
 test('25/11/2026 · último día del RDL 9/2025: 19 y 32', () => {

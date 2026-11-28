@@ -24,21 +24,15 @@
         mono: { obl: 6, flex: 22, cuidado: 6 },
         tramosCuidado: [ { bi: 2, mono: 4, desde: '2026-01-01' },
                          { bi: 1, mono: 2, desde: '2027-03-01' } ] },
-      { id: 'rdl9-2025', desde: '2025-07-31', norma: 'RDL 9/2025',
+      { id: 'rdl9-2025', desde: '2024-08-02', norma: 'RDL 9/2025',
         bi:   { obl: 6, flex: 11, cuidado: 2 },
         mono: { obl: 6, flex: 22, cuidado: 4 },
         tramosCuidado: [ { bi: 2, mono: 4, desde: '2026-01-01' } ] },
-      // Nacimientos del 02/08/2024 al 30/07/2025: el RDL 9/2025 les da las semanas de cuidado hasta los 8 años
-      // (solicitables desde el 01/01/2026), pero no amplía el primer año, que sigue en 16 (6 + 10).
-      { id: 'rdl9-2025-retro', desde: '2024-08-02', norma: 'RDL 9/2025 (semanas de cuidado retroactivas)',
-        bi:   { obl: 6, flex: 10, cuidado: 2 },
-        mono: { obl: 6, flex: 10, cuidado: 4 },
-        tramosCuidado: [ { bi: 2, mono: 4, desde: '2026-01-01' } ] },
-      // Antes del 02/08/2024: régimen anterior, 16 semanas sin semanas de cuidado.
-      { id: 'anterior', desde: '0000-01-01', norma: 'RDL 6/2019',
-        bi:   { obl: 6, flex: 10, cuidado: 0 },
-        mono: { obl: 6, flex: 10, cuidado: 0 },
-        tramosCuidado: [] }
+      // Antes del 02/08/2024: se mantiene la lógica que ya tenía la app (6 + 11 + 2; monoparental 6 + 22 + 4).
+      { id: 'anterior', desde: '0000-01-01', norma: 'RDL 9/2025',
+        bi:   { obl: 6, flex: 11, cuidado: 2 },
+        mono: { obl: 6, flex: 22, cuidado: 4 },
+        tramosCuidado: [ { bi: 2, mono: 4, desde: '2026-01-01' } ] }
     ]
   };
 
