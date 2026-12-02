@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Calculadora de baja por paternidad y maternidad 2026, gratis</title>
-<meta name="description" content="Pon la fecha de parto y mira las semanas de cada progenitor (20 si nace desde el 26/11/2026, 19 antes) sobre un calendario: relevos, fecha de vuelta y huecos. Sin registro.">
+<meta name="description" content="Pon la fecha de parto y mira las semanas retribuidas de cada progenitor (20 si nace desde el 26/11/2026, 19 antes) sobre un calendario: relevos, fecha de vuelta y huecos. Sin registro.">
 <meta name="robots" content="index, follow, max-image-preview:large">
 <link rel="canonical" href="https://allonest.es/calculadora-baja-parental/">
 <meta name="theme-color" content="#FFF3E3">
@@ -260,11 +260,11 @@ footer a{color:var(--azulF)}
     </div>
 
     <h2 id="como">Cómo se calcula</h2>
-    <p>Cada progenitor tiene <strong>20 semanas</strong> de permiso por nacimiento y cuidado del menor si el bebé nace desde el 26 de noviembre de 2026 (Real Decreto-ley 42/2026), y <strong>19</strong> si nació entre el 2 de agosto de 2024 y el 25 de noviembre de 2026 (Real Decreto-ley 9/2025): no hay efecto retroactivo, lo que todo el mundo llama baja parental, baja de paternidad o baja de maternidad. Se dividen en tres bloques:</p>
+    <p>Cada progenitor tiene <strong>20 semanas retribuidas</strong> de permiso por nacimiento y cuidado del menor si el bebé nace desde el 26 de noviembre de 2026 (Real Decreto-ley 42/2026), y <strong>19</strong> si nació entre el 2 de agosto de 2024 y el 25 de noviembre de 2026 (Real Decreto-ley 9/2025): no hay efecto retroactivo, lo que todo el mundo llama baja parental, baja de paternidad o baja de maternidad. Se dividen en tres bloques:</p>
     <ul>
       <li><strong>6 semanas obligatorias</strong>, seguidas, justo después del parto, para los dos a la vez.</li>
       <li><strong>11 semanas flexibles</strong>, por semanas enteras, hasta que el bebé cumple 12 meses. Se pueden coger seguidas o repartidas, a la vez que la pareja o por relevos.</li>
-      <li><strong>3 semanas de cuidado</strong> que se pueden guardar hasta que el hijo cumple 8 años; la 3.ª no se puede solicitar antes del 1 de marzo de 2027. Con nacimientos anteriores al 26 de noviembre de 2026 son 2, solicitables desde el 1 de enero de 2026.</li>
+      <li><strong>3 semanas de cuidado</strong>, también retribuidas, que se pueden guardar hasta que el hijo cumple 8 años; la 3.ª no se puede solicitar antes del 1 de marzo de 2027. Con nacimientos anteriores al 26 de noviembre de 2026 son 2, solicitables desde el 1 de enero de 2026.</li>
     </ul>
     <p>En familias monoparentales el único progenitor acumula 34 semanas: 6 obligatorias, 22 flexibles y 6 de cuidado (32 y 4 si nació antes del 26 de noviembre de 2026). Las semanas son intransferibles; las flexibles y las de cuidado pueden ir a tiempo parcial si hay acuerdo con la empresa, con 15 días de preaviso como mínimo, y se cobran al 100 % de la base reguladora, a cargo de la Seguridad Social. En partos múltiples cada progenitor suma una semana más por cada hijo a partir del segundo. Los tres derechos que se confunden, el permiso de nacimiento, el permiso parental de 8 semanas y la lactancia, están explicados en la <a href="/baja-parental/">guía de la baja parental</a>.</p>
 
@@ -348,7 +348,7 @@ footer a{color:var(--azulF)}
 
     // tiles
     var t='';
-    t+='<div class="tile"><b>'+total+' semanas</b><span>'+(mono?'para ti':'por progenitor')+': '+obl+' obligatorias, '+flex+' flexibles'+(guard?' y '+guard+' de cuidado hasta los 8 años':'')+' · '+c.norma+'</span></div>';
+    t+='<div class="tile"><b>'+total+' semanas</b><span>retribuidas '+(mono?'para ti':'por progenitor')+': '+obl+' obligatorias, '+flex+' flexibles'+(guard?' y '+guard+' de cuidado hasta los 8 años':'')+' · '+c.norma+'</span></div>';
     t+='<div class="tile"><b>'+fmt(cobertura)+'</b><span>último día con alguien en casa</span></div>';
     t+='<div class="tile"><b>'+fmt(labSig(addD(finA,1)))+'</b><span>'+nA+' vuelve al trabajo</span></div>';
     if(!mono)t+='<div class="tile"><b>'+fmt(labSig(addD(finB,1)))+'</b><span>'+nB+' vuelve al trabajo</span></div>';
