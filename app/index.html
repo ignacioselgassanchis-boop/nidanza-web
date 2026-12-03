@@ -1679,7 +1679,7 @@ function tono(rgb,k,f){return 'rgba('+rgb+','+(alfa(k)*(f===undefined?1:f))+')';
 /* la explicación de cada bolsa: vive en su hoja, a una pulsación larga de la pastilla */
 const TIP={
   obl:'Las <b>seis primeras semanas</b> tras el parto son obligatorias, seguidas, a jornada completa y para los dos progenitores a la vez. No se pueden mover ni fraccionar, así que ya vienen puestas.',
-  permiso:'El resto del permiso retribuido del primer año. Se piden <b>por semanas completas</b>, y la semana arranca el día que pulsas: si marcas un lunes 26, coges del 26 al domingo 2. Hay que avisar a la empresa con 15 días, y lo que no se use antes de los 12 meses se pierde. Las <b>2 semanas extra</b> no caducan al año: se pueden guardar hasta que el peque cumpla 8.',
+  permiso:'El resto del permiso retribuido del primer año. Se piden <b>por semanas completas</b>, y la semana arranca el día que pulsas: si marcas un lunes 26, coges del 26 al domingo 2. Hay que avisar a la empresa con 15 días, y lo que no se use antes de los 12 meses se pierde. Las <b>{cuid} semanas de cuidado</b>, también retribuidas, no caducan al año: se pueden guardar hasta que el peque cumpla 8.',
   esc:'Bloques fijos de Navidad a Reyes, Semana Santa y Pascua, el verano y la fiesta grande de la comunidad. Son orientativos y editables. <b>Gastar permiso encima es tirarlo</b>, porque ya estarías en casa igual.',
   vac:'Se cuentan en <b>días de trabajo</b>, no naturales: los fines de semana y festivos que caen dentro de un tramo salen gratis y se rellenan solos. Por eso colocarlas sobre Fallas o Semana Santa estira la cobertura.',
   lact:'La hora diaria de lactancia hasta los 9 meses (12 si la cogéis los dos con la misma duración y régimen), juntada en un bloque de días seguidos. De serie vienen <b>15 días</b>, la cifra habitual. <b>Manda tu convenio</b>: si fija otra (el personal docente suele tenerla aparte), cámbiala abajo. Si prefieres, marca la casilla y se calcula desde tu calendario: una hora por bebé por cada día que trabajas antes de los 9 meses, entre tu jornada.'
@@ -3294,7 +3294,7 @@ function pintaHojaBolsa(){
   $('tBolsa').textContent=NOMB[t];
   $('bolsaQuien').textContent=P.nom;
   let o='<div class="reglas">'+(REGLAS[t]||[]).map(r=>'<span>'+esc(r)+'</span>').join('')+'</div>';
-  o+='<p>'+TIP[t]+'</p>';
+  o+='<p>'+TIP[t].replace('{cuid}',ReglasPermiso.cupo(S.nac,{mono:!bi()}).cuidado)+'</p>';
   if(t==='permiso'){
     const {base,extra,flex,ad}=cupoSem();
     const porque=extra?' ('+base+' más '+extra+' por '+[S.hijos>1?(S.hijos===2?'parto de mellizos':'parto de trillizos'):'',S.disc?'discapacidad del hijo':''].filter(Boolean).join(' y ')+')':'';
